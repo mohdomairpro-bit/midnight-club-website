@@ -1,0 +1,6 @@
+{
+  "name": "midnight-club-applications",
+  "private": true,
+  "description": "Midnight Club staff and community team applications. Discord login; Kai posts each application to the server.",
+  "engines": { "node": ">=18" }
+}

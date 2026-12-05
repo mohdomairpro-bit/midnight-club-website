@@ -1,0 +1,272 @@
+{
+ "staff": {
+  "name": "Staff Team",
+  "sub": "Moderator application",
+  "desc": "Thanks for wanting to help keep Midnight Club safe. Answer honestly and in your own words; there are no perfect answers, we just want to see how you think.",
+  "sections": [
+   {
+    "t": "About you",
+    "d": "The basics, so we know who's applying.",
+    "qs": [
+     {
+      "id": "user",
+      "q": "What is your Discord username?",
+      "type": "discord"
+     },
+     {
+      "id": "age",
+      "q": "How old are you?",
+      "type": "number",
+      "min": 10,
+      "max": 99
+     },
+     {
+      "id": "tz",
+      "q": "What time zone are you currently in?",
+      "type": "select",
+      "opts": [
+       "GMT−8 (US West)",
+       "GMT−5 (US East)",
+       "GMT+0 (UK)",
+       "GMT+1 (Europe)",
+       "GMT+2 (Eastern Europe)",
+       "GMT+3 (Saudi / Gulf)",
+       "GMT+4 (UAE)",
+       "GMT+5 (Pakistan)",
+       "GMT+5:30 (India)",
+       "GMT+8 (Asia)",
+       "Other"
+      ]
+     },
+     {
+      "id": "level",
+      "q": "What is your current server level?",
+      "type": "number",
+      "min": 0,
+      "max": 999
+     }
+    ]
+   },
+   {
+    "t": "Who you are",
+    "d": "Tell us about yourself and your experience.",
+    "qs": [
+     {
+      "id": "personality",
+      "q": "How would you describe your personality?",
+      "help": "Tell us a little about yourself, including your strengths, weaknesses and how you would interact with others.",
+      "type": "long"
+     },
+     {
+      "id": "why",
+      "q": "Why would you like to become a moderator in Midnight Club?",
+      "type": "long"
+     },
+     {
+      "id": "exp",
+      "q": "Do you have any previous moderation experience in other Discord servers?",
+      "help": "If yes, please mention your roles and how many members the servers had.",
+      "type": "long"
+     }
+    ]
+   },
+   {
+    "t": "Scenarios",
+    "d": "Walk us through what you'd actually do.",
+    "qs": [
+     {
+      "id": "argue",
+      "q": "How would you handle a situation where two or more members are involved in a heated argument?",
+      "help": "Explain how you would handle the situation, prevent it from getting worse and make sure everyone got treated fairly.",
+      "type": "long"
+     },
+     {
+      "id": "mistake",
+      "q": "Imagine you accidentally punish a member who later turns out to be innocent. How would you handle your mistake?",
+      "help": "And what steps would you take to fix the situation?",
+      "type": "long"
+     },
+     {
+      "id": "unsure",
+      "q": "What would you do if you saw a situation where you weren't sure whether a member had broken the server rules?",
+      "help": "How would you handle this situation before making a moderation decision?",
+      "type": "long"
+     }
+    ]
+   },
+   {
+    "t": "Availability",
+    "d": "Almost done ✧",
+    "qs": [
+     {
+      "id": "hours",
+      "q": "Approximately how many hours per week can you dedicate to Midnight Club?",
+      "type": "number",
+      "min": 1,
+      "max": 168
+     },
+     {
+      "id": "team",
+      "q": "Are you comfortable working with the existing staff team?",
+      "type": "choice",
+      "opts": [
+       "Yes",
+       "No",
+       "Not sure"
+      ]
+     },
+     {
+      "id": "extra",
+      "q": "Is there anything else you'd like us to know?",
+      "type": "long",
+      "optional": true
+     }
+    ]
+   }
+  ]
+ },
+ "community": {
+  "name": "Community Team",
+  "sub": "Events, giveaways and QOTD",
+  "desc": "The community team keeps the night fun: events, games, giveaways and questions of the day. Show us your ideas and how you'd bring people together.",
+  "sections": [
+   {
+    "t": "About you",
+    "d": "The basics, so we know who's applying.",
+    "qs": [
+     {
+      "id": "user",
+      "q": "What is your discord username?",
+      "type": "discord"
+     },
+     {
+      "id": "age",
+      "q": "How old are you?",
+      "type": "number",
+      "min": 10,
+      "max": 99
+     },
+     {
+      "id": "tz",
+      "q": "What time zone are you in currently?",
+      "type": "select",
+      "opts": [
+       "GMT−8 (US West)",
+       "GMT−5 (US East)",
+       "GMT+0 (UK)",
+       "GMT+1 (Europe)",
+       "GMT+2 (Eastern Europe)",
+       "GMT+3 (Saudi / Gulf)",
+       "GMT+4 (UAE)",
+       "GMT+5 (Pakistan)",
+       "GMT+5:30 (India)",
+       "GMT+8 (Asia)",
+       "Other"
+      ]
+     },
+     {
+      "id": "level",
+      "q": "What is your current level?",
+      "type": "number",
+      "min": 0,
+      "max": 999
+     },
+     {
+      "id": "role",
+      "q": "Which role are you applying for?",
+      "type": "choice",
+      "opts": [
+       "Server Representative",
+       "Events Manager",
+       "Event Host",
+       "Giveaway Host",
+       "QOTD Host"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The role",
+    "d": "Tell us why this team and this role.",
+    "qs": [
+     {
+      "id": "whyrole",
+      "q": "Why would you like to become the role you had selected?",
+      "type": "long"
+     },
+     {
+      "id": "whyteam",
+      "q": "Why would you like to join the community team?",
+      "type": "long"
+     },
+     {
+      "id": "exp",
+      "q": "Do you have any experience in the role you had selected?",
+      "type": "long"
+     }
+    ]
+   },
+   {
+    "t": "You and the members",
+    "d": "How you'd bring people together.",
+    "qs": [
+     {
+      "id": "engage",
+      "q": "Are you comfortable engaging with members?",
+      "type": "choice",
+      "opts": [
+       "Yes",
+       "No",
+       "Not sure"
+      ]
+     },
+     {
+      "id": "encourage",
+      "q": "How would you encourage members to participate in events?",
+      "type": "long"
+     },
+     {
+      "id": "argue",
+      "q": "An argument happens due to the event / giveaway / QOTD. How would you handle it?",
+      "type": "long"
+     }
+    ]
+   },
+   {
+    "t": "Availability",
+    "d": "Almost done ✧",
+    "qs": [
+     {
+      "id": "time",
+      "q": "How much time can you dedicate to the server?",
+      "type": "short",
+      "ph": "e.g. 10 hours a week"
+     },
+     {
+      "id": "team",
+      "q": "Are you comfortable working alongside other community team members?",
+      "type": "choice",
+      "opts": [
+       "Yes",
+       "No",
+       "Not sure"
+      ]
+     },
+     {
+      "id": "extra",
+      "q": "Anything else you would like to tell us?",
+      "type": "long",
+      "optional": true
+     }
+    ]
+   }
+  ],
+  "roleKeys": {
+   "Server Representative": "rep",
+   "Events Manager": "events",
+   "Event Host": "host",
+   "Giveaway Host": "giveaway",
+   "QOTD Host": "qotd"
+  }
+ }
+}

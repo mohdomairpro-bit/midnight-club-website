@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<title>Midnight Club Apply</title>
+<style>
+/* VOICE everyday form, calm and cute, one question at a time on moonlit paper
+   IDEA a Google Form printed on moonlit stationery: banner, title sheet, one card per question
+   PICTURE the drawn banner (night sky, moon, butterflies) at the top of the form, then the form itself
+   COLOUR midnight ground with live stars; paper #f7f3ff cards, ink #1d1440, violet #7c3aed focus, rose #c026d3 for required
+   TYPE Playfair Display + Great Vibes for titles, Inter for questions and answers
+   LAYOUT one centred 780px column on every screen; the progress bar sticks under the nav */
+:root{color-scheme:dark;--bg:#0b0820;--bg2:#120c2c;--panel:rgba(30,20,64,.62);--line:rgba(201,181,255,.22);--ink:#efe9ff;--dim:#b9addb;--lav:#c9b5ff;--rose:#f0abfc;--gold:#ffd59a;--ok:#7ee0b0;--bad:#ff8fa3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--lav)}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--rose)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:rgba(201,181,255,.08);color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);background:rgba(201,181,255,.16)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.btn.main{background:linear-gradient(135deg,#e9d5ff,#f0abfc);color:#1a0f33;border:0;box-shadow:0 8px 30px rgba(240,171,252,.35)}
+.btn.main:hover{box-shadow:0 10px 40px rgba(240,171,252,.55)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.tw{animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+.trail{position:fixed;pointer-events:none;z-index:99;width:14px;height:14px;color:#f5ebff;animation:trail .9s ease-out forwards}
+@keyframes trail{from{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}to{opacity:0;transform:translate(-50%,40%) scale(.3) rotate(90deg)}}
+.fly{position:absolute;width:46px;height:38px;pointer-events:none;z-index:2}
+.fly .wl,.fly .wr{transform-box:fill-box;animation:flap .32s ease-in-out infinite alternate}
+.fly .wl{transform-origin:100% 60%}.fly .wr{transform-origin:0% 60%}
+@keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.trail{display:none}}
+.nav{position:sticky;top:0;z-index:30;background:rgba(11,8,32,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,181,255,.12)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand svg{width:44px;height:36px}
+.brand b{font:700 22px "Playfair Display",serif}
+.brand .script{font-size:28px;margin-left:2px}
+.links{display:flex;gap:6px;align-items:center}
+.links a{color:var(--dim);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:999px}
+.links a:hover,.links a.on{color:var(--ink);background:rgba(201,181,255,.08)}
+.links .btn{min-height:42px;padding:0 18px;color:var(--ink)}
+@media(max-width:820px){.links a:not(.btn){display:none}.links .btn{font-size:14px;padding:0 14px;white-space:nowrap}.brand b{font-size:19px}.brand .script{font-size:24px}.brand svg{width:36px;height:30px}}
+footer{padding:56px 0 40px;border-top:1px solid rgba(201,181,255,.12);background:linear-gradient(180deg,var(--bg),#07051a)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer p{margin:6px 0 0;color:var(--dim);font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+body{background:radial-gradient(ellipse at 50% -10%,#2a1858 0%,#0b0820 55%) fixed,var(--bg)}
+.sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="wing" x1="0" y1="0" x2="-1" y2="-.6"><stop offset="0" stop-color="#d9ccf6"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#f3edff"/></linearGradient>
+  <linearGradient id="wing2" x1="0" y1="0" x2="-.8" y2="1"><stop offset="0" stop-color="#c7b6ee"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+  <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6" result="b"/><feColorMatrix in="b" values="0 0 0 0 .85  0 0 0 0 .75  0 0 0 0 1  0 0 0 .55 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <symbol id="bf" viewBox="-190 -130 320 250"><g transform="translate(0 0) rotate(0) scale(1)" filter="url(#glow)">
+      <g transform="translate(6 4) scale(-.72 .94)"><clipPath id="cfr"><path d="M-3-6C-22-72-92-122-152-114C-182-110-180-72-152-46C-122-16-62-4-6 2Z"/></clipPath><clipPath id="chr"><path d="M-4 6C-52 8-102 30-106 66C-108 94-82 106-58 94C-44 120-24 120-16 100C-9 72-5 42-3 14Z"/></clipPath><path d="M-4 6C-52 8-102 30-106 66C-108 94-82 106-58 94C-44 120-24 120-16 100C-9 72-5 42-3 14Z" fill="url(#wing2)"/><g clip-path="url(#chr)"><path d="M-4 6C-52 8-102 30-106 66C-108 94-82 106-58 94C-44 120-24 120-16 100C-9 72-5 42-3 14Z" fill="none" stroke="#0B1026" stroke-width="13"/></g><path d="M-3-6C-22-72-92-122-152-114C-182-110-180-72-152-46C-122-16-62-4-6 2Z" fill="url(#wing)"/><g clip-path="url(#cfr)"><path d="M-3-6C-22-72-92-122-152-114C-182-110-180-72-152-46C-122-16-62-4-6 2Z" fill="none" stroke="#0B1026" stroke-width="14"/></g><path d="M-6-2Q-60-60-140-104M-6 0Q-80-40-164-78M-6 1Q-70-18-150-48M-5 10Q-56 36-92 78M-5 10Q-34 52-30 106M-5 9Q-70 22-104 56" fill="none" stroke="#2A3566" stroke-width="1.3" opacity=".7"/><circle cx="-155" cy="-108" r="2.2" fill="#FFFFFF"/><circle cx="-170" cy="-90" r="2" fill="#FFFFFF"/><circle cx="-173" cy="-72" r="1.9" fill="#FFFFFF"/><circle cx="-134" cy="-115" r="2" fill="#FFFFFF"/><circle cx="-112" cy="-118" r="1.8" fill="#FFFFFF"/><circle cx="-100" cy="94" r="2" fill="#FFFFFF"/><circle cx="-84" cy="102" r="1.8" fill="#FFFFFF"/><circle cx="-66" cy="99" r="1.7" fill="#FFFFFF"/><circle cx="-103" cy="72" r="1.8" fill="#FFFFFF"/><path d="M-3-6C-22-72-92-122-152-114C-182-110-180-72-152-46C-122-16-62-4-6 2Z" fill="none" stroke="#0B1026" stroke-width="2"/><path d="M-4 6C-52 8-102 30-106 66C-108 94-82 106-58 94C-44 120-24 120-16 100C-9 72-5 42-3 14Z" fill="none" stroke="#0B1026" stroke-width="2"/></g>
+      <g><clipPath id="cfl"><path d="M-3-6C-22-72-92-122-152-114C-182-110-180-72-152-46C-122-16-62-4-6 2Z"/></clipPath><clipPath id="chl"><path d="M-4 6C-52 8-102 30-106 66C-108 94-82 106-58 94C-44 120-24 120-16 100C-9 72-5 42-3 14Z"/></clipPath><path d="M-4 6C-52 8-102 30-106 66C-108 94-82 106-58 94C-44 120-24 120-16 100C-9 72-5 42-3 14Z" fill="url(#wing2)"/><g clip-path="url(#chl)"><path d="M-4 6C-52 8-102 30-106 66C-108 94-82 106-58 94C-44 120-24 120-16 100C-9 72-5 42-3 14Z" fill="none" stroke="#0B1026" stroke-width="13"/></g><path d="M-3-6C-22-72-92-122-152-114C-182-110-180-72-152-46C-122-16-62-4-6 2Z" fill="url(#wing)"/><g clip-path="url(#cfl)"><path d="M-3-6C-22-72-92-122-152-114C-182-110-180-72-152-46C-122-16-62-4-6 2Z" fill="none" stroke="#0B1026" stroke-width="14"/></g><path d="M-6-2Q-60-60-140-104M-6 0Q-80-40-164-78M-6 1Q-70-18-150-48M-5 10Q-56 36-92 78M-5 10Q-34 52-30 106M-5 9Q-70 22-104 56" fill="none" stroke="#2A3566" stroke-width="1.3" opacity=".7"/><circle cx="-155" cy="-108" r="2.2" fill="#FFFFFF"/><circle cx="-170" cy="-90" r="2" fill="#FFFFFF"/><circle cx="-173" cy="-72" r="1.9" fill="#FFFFFF"/><circle cx="-134" cy="-115" r="2" fill="#FFFFFF"/><circle cx="-112" cy="-118" r="1.8" fill="#FFFFFF"/><circle cx="-100" cy="94" r="2" fill="#FFFFFF"/><circle cx="-84" cy="102" r="1.8" fill="#FFFFFF"/><circle cx="-66" cy="99" r="1.7" fill="#FFFFFF"/><circle cx="-103" cy="72" r="1.8" fill="#FFFFFF"/><path d="M-3-6C-22-72-92-122-152-114C-182-110-180-72-152-46C-122-16-62-4-6 2Z" fill="none" stroke="#0B1026" stroke-width="2"/><path d="M-4 6C-52 8-102 30-106 66C-108 94-82 106-58 94C-44 120-24 120-16 100C-9 72-5 42-3 14Z" fill="none" stroke="#0B1026" stroke-width="2"/></g>
+      <ellipse cx="0" cy="10" rx="6" ry="48" fill="#0B1026" stroke="#EEF1FF" stroke-width="1.4"/>
+      <circle cx="0" cy="-42" r="8.5" fill="#0B1026" stroke="#EEF1FF" stroke-width="1.4"/>
+      <path d="M-3-48C-12-78-26-96-40-104M3-48C8-76 16-94 26-104" fill="none" stroke="#EEF1FF" stroke-width="2.2"/>
+      <circle cx="-41" cy="-105" r="4" fill="#EEF1FF"/><circle cx="27" cy="-105" r="4" fill="#EEF1FF"/>
+    </g></symbol>
+  <symbol id="spark" viewBox="-10 -10 20 20"><path d="M0-10Q2.6-2.6 10 0Q2.6 2.6 0 10Q-2.6 2.6-10 0Q-2.6-2.6 0-10Z" fill="currentColor"/></symbol>
+</defs></svg>
+<canvas class="sky" data-sky aria-hidden="true"></canvas>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><svg><use href="#bf"/></svg><span><b>Midnight</b><span class="script">Club</span></span></a>
+  <div class="links"><a href="index.html#teams">Teams</a><a href="index.html#watch">Our team</a><a href="index.html#how">How it works</a><a href="index.html#faq">FAQ</a>
+    <a class="on" href="apply.html#staff">Apply</a><a class="btn" href="https://discord.gg/jWFpG662Sd">✦ Join the server</a></div>
+</div></nav>
+
+<style>
+.form{max-width:780px;margin:0 auto;padding:28px max(4vw,14px) 64px;display:grid;gap:14px}
+.banner{position:relative;height:clamp(150px,26vw,210px);border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(8,4,24,.55)}
+.banner>svg:first-child{position:absolute;inset:0;width:100%;height:100%}
+.btitle{position:absolute;left:clamp(18px,4vw,34px);top:clamp(16px,4vw,30px);display:grid;gap:2px;z-index:1}
+.btitle b{font:700 clamp(24px,4vw,32px)/1 "Playfair Display",serif;color:#efe9ff}
+.btitle .script{font-size:1.3em}
+.btitle .bsub{color:#c9b5ff;font-size:14px}
+.banner .fly{top:40%;left:0;animation:flyX 18s linear infinite}
+@keyframes flyX{0%{transform:translate(-60px,10px) rotate(8deg)}35%{transform:translate(250px,-30px) rotate(-6deg)}70%{transform:translate(520px,14px) rotate(8deg)}100%{transform:translate(860px,-20px) rotate(-4deg)}}
+.paper{position:relative;background:#f7f3ff;color:#1d1440;border-radius:18px;border:1px solid #e4dcfa;box-shadow:0 10px 30px rgba(8,4,24,.35)}
+.title{padding:26px clamp(18px,4vw,32px) 22px;border-top:10px solid transparent;background:linear-gradient(#f7f3ff,#f7f3ff) padding-box,linear-gradient(90deg,#a78bfa,#f0abfc,#93c5fd) border-box}
+.title h1{font-size:clamp(30px,5vw,42px);color:#1d1440}
+.title h1 .script{color:#c026d3}
+.title .desc{color:#4a3f70;margin:10px 0 16px}
+.tabs{display:inline-flex;padding:4px;border-radius:999px;background:#ece5fd;gap:4px;flex-wrap:wrap}
+.tabs a{min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;color:#4a3f70;text-decoration:none;font-weight:600;font-size:14px}
+.tabs a[aria-current=page]{background:#1d1440;color:#f7f3ff}
+.acct{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid #e4dcfa;font-size:14px;color:#4a3f70}
+.acct .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 200deg,#c9b5ff,#f0abfc,#93c5fd,#c9b5ff);font:700 15px "Playfair Display",serif;color:#1d1440}
+.acct b{color:#1d1440}
+.link{background:none;border:0;color:#7c3aed;font:600 14px Inter,sans-serif;cursor:pointer;padding:8px 4px;min-height:40px}
+.dbtn{background:#5865f2;color:#fff;border:0;min-height:44px}
+.dbtn:hover{background:#4752c4}
+.dbtn svg{width:20px;height:20px}
+.req{color:#c026d3}
+.sample{display:inline-block;margin-top:10px;font-size:13px;color:#7c3aed;background:#ede5ff;border-radius:8px;padding:3px 10px}
+.prog{position:sticky;top:68px;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:999px;background:rgba(18,12,44,.85);backdrop-filter:blur(10px);border:1px solid var(--line);font-size:14px;color:var(--dim)}
+.prog .bar{position:relative;flex:1;height:8px;border-radius:99px;background:rgba(201,181,255,.15)}
+.prog .fill{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#a78bfa,#f0abfc);transition:width .4s}
+.prog .knob{position:absolute;top:50%;left:0;width:18px;height:18px;border-radius:50%;translate:-50% -50%;background:radial-gradient(circle at 35% 30%,#fff,#e9d5ff 55%,#f0abfc);box-shadow:0 0 14px #f0abfc;transition:left .4s}
+.prog b{color:var(--ink);white-space:nowrap}
+.sec{overflow:hidden;padding:0}
+.sec .top{padding:12px 22px;background:linear-gradient(90deg,#2a1858,#4c2a7e);color:#f7f3ff;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.sec .top span:last-child{opacity:.8}
+.sec .in{padding:18px 22px 20px}
+.sec h2{font-size:26px;color:#1d1440}
+.sec p{margin:6px 0 0;color:#4a3f70}
+.q{padding:22px clamp(18px,4vw,28px);transition:box-shadow .2s,border-color .2s}
+.q::before{content:"";position:absolute;left:-1px;top:16px;bottom:16px;width:5px;border-radius:0 6px 6px 0;background:#7c3aed;opacity:0;transition:opacity .2s}
+.q:focus-within::before{opacity:1}
+.q.bad{border-color:#e11d48}
+.q.bad::before{background:#e11d48;opacity:1}
+.q .lab{display:block;font-weight:600;font-size:16px;line-height:1.45;margin-bottom:4px}
+.q .help{color:#5b4f80;font-size:14px;margin:0 0 12px}
+.q input,.q textarea,.q select{width:100%;font:16px Inter,sans-serif;color:#1d1440;background:transparent;border:0;border-bottom:1.5px solid #cfc4ee;border-radius:0;padding:10px 2px;transition:border-color .2s}
+.q input:focus,.q textarea:focus,.q select:focus{outline:none;border-bottom:2px solid #7c3aed}
+.q input[readonly]{color:#4a3f70}
+.q textarea{resize:none;min-height:46px;overflow:hidden;line-height:1.55}
+.q select{appearance:none;max-width:340px;border:1.5px solid #cfc4ee;border-radius:10px;padding:10px 38px 10px 12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237c3aed' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
+.q .short{max-width:220px}
+.q .cnt{display:flex;justify-content:flex-end;font-size:12px;color:#7a6fa0;margin-top:6px}
+.q .err{display:flex;gap:8px;align-items:center;color:#e11d48;font-size:14px;margin-top:10px}
+.opts{display:grid;gap:4px}
+.opt{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-size:16px}
+.opt input{appearance:none;width:22px;height:22px;flex:none;border:2px solid #8b7fb5;border-radius:50%;margin:0;padding:0;display:grid;place-items:center;cursor:pointer}
+.opt input:checked{border-color:#7c3aed}
+.opt input:checked::after{content:"";width:11px;height:11px;border-radius:50%;background:#7c3aed}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.legal{color:var(--dim);font-size:13px;text-align:center;margin:4px 0 0}
+.done{text-align:center;padding:34px clamp(18px,4vw,32px)}
+.done svg{width:min(300px,80%);height:auto}
+.done h2{font-size:clamp(28px,4vw,38px);color:#1d1440;margin:6px 0 8px}
+.done h2 .script{color:#c026d3}
+.done p{color:#4a3f70;max-width:30em;margin:0 auto 18px}
+.ref{display:inline-block;padding:6px 14px;border-radius:999px;background:#ede5ff;color:#7c3aed;font-size:14px;margin-bottom:18px}
+.conf{position:fixed;top:-30px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+<main class="form" id="form">
+  <div class="banner">
+    <svg viewBox="0 0 780 210" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140d34"/><stop offset=".7" stop-color="#2d1a5c"/><stop offset="1" stop-color="#5b2a6e"/></linearGradient>
+        <radialGradient id="bhalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e9d5ff" stop-opacity=".55"/><stop offset="1" stop-color="#c084fc" stop-opacity="0"/></radialGradient>
+        <mask id="bcres"><rect width="780" height="210" fill="#fff"/><circle cx="640" cy="72" r="40" fill="#000"/></mask>
+      </defs>
+      <rect width="780" height="210" fill="url(#bsky)"/>
+      <circle cx="654" cy="13" r="0.6" fill="#fff" opacity="0.49"/><circle cx="68" cy="3" r="0.6" fill="#fff" opacity="0.60"/><circle cx="479" cy="138" r="1.2" fill="#fff" opacity="0.84"/><circle cx="287" cy="21" r="0.9" fill="#fff" opacity="0.61"/><circle cx="588" cy="51" r="1.6" fill="#fff" opacity="0.60"/><circle cx="188" cy="61" r="1.2" fill="#fff" opacity="0.42"/><circle cx="336" cy="121" r="0.9" fill="#fff" opacity="0.83"/><circle cx="300" cy="87" r="1.2" fill="#fff" opacity="0.43"/><circle cx="105" cy="53" r="0.6" fill="#fff" opacity="0.73"/><circle cx="741" cy="42" r="0.9" fill="#fff" opacity="0.37"/><circle cx="368" cy="139" r="1.6" fill="#fff" opacity="0.53"/><circle cx="406" cy="101" r="1.6" fill="#fff" opacity="0.49"/><circle cx="646" cy="42" r="0.6" fill="#fff" opacity="0.71"/><circle cx="219" cy="53" r="0.6" fill="#fff" opacity="0.68"/><circle cx="316" cy="28" r="1.2" fill="#fff" opacity="0.44"/><circle cx="110" cy="7" r="0.6" fill="#fff" opacity="0.57"/><circle cx="491" cy="98" r="1.2" fill="#fff" opacity="0.88"/><circle cx="534" cy="30" r="1.6" fill="#fff" opacity="0.45"/><circle cx="557" cy="113" r="0.6" fill="#fff" opacity="0.41"/><circle cx="212" cy="52" r="0.9" fill="#fff" opacity="0.54"/><circle cx="618" cy="136" r="0.6" fill="#fff" opacity="0.55"/><circle cx="696" cy="58" r="1.6" fill="#fff" opacity="0.57"/><circle cx="488" cy="136" r="1.6" fill="#fff" opacity="0.63"/><circle cx="509" cy="75" r="1.2" fill="#fff" opacity="0.58"/><circle cx="508" cy="31" r="0.6" fill="#fff" opacity="0.43"/><circle cx="702" cy="147" r="1.2" fill="#fff" opacity="0.62"/><circle cx="617" cy="48" r="0.6" fill="#fff" opacity="0.51"/><circle cx="65" cy="66" r="1.6" fill="#fff" opacity="0.76"/><circle cx="380" cy="4" r="0.6" fill="#fff" opacity="0.56"/><circle cx="27" cy="80" r="0.9" fill="#fff" opacity="0.58"/><circle cx="780" cy="135" r="1.6" fill="#fff" opacity="0.87"/><circle cx="384" cy="142" r="0.6" fill="#fff" opacity="0.75"/><circle cx="343" cy="84" r="0.9" fill="#fff" opacity="0.61"/><circle cx="658" cy="84" r="1.2" fill="#fff" opacity="0.70"/><circle cx="745" cy="131" r="0.9" fill="#fff" opacity="0.48"/><circle cx="110" cy="82" r="1.2" fill="#fff" opacity="0.64"/><circle cx="157" cy="80" r="0.6" fill="#fff" opacity="0.66"/><circle cx="22" cy="145" r="1.6" fill="#fff" opacity="0.63"/><circle cx="772" cy="18" r="0.6" fill="#fff" opacity="0.71"/><circle cx="51" cy="81" r="1.6" fill="#fff" opacity="0.85"/><circle cx="624" cy="61" r="0.9" fill="#fff" opacity="0.58"/><circle cx="99" cy="65" r="1.6" fill="#fff" opacity="0.61"/><circle cx="85" cy="63" r="0.6" fill="#fff" opacity="0.86"/><circle cx="101" cy="117" r="0.6" fill="#fff" opacity="0.32"/><circle cx="121" cy="2" r="1.2" fill="#fff" opacity="0.49"/><circle cx="277" cy="93" r="0.6" fill="#fff" opacity="0.60"/><circle cx="454" cy="128" r="1.2" fill="#fff" opacity="0.73"/><circle cx="547" cy="132" r="0.6" fill="#fff" opacity="0.53"/><circle cx="322" cy="79" r="0.9" fill="#fff" opacity="0.62"/><circle cx="674" cy="80" r="0.9" fill="#fff" opacity="0.62"/><circle cx="664" cy="92" r="0.9" fill="#fff" opacity="0.44"/><circle cx="578" cy="122" r="0.9" fill="#fff" opacity="0.49"/><circle cx="246" cy="138" r="0.9" fill="#fff" opacity="0.77"/><circle cx="152" cy="15" r="0.9" fill="#fff" opacity="0.38"/><circle cx="69" cy="58" r="1.6" fill="#fff" opacity="0.80"/><circle cx="329" cy="118" r="0.9" fill="#fff" opacity="0.42"/><circle cx="490" cy="120" r="0.6" fill="#fff" opacity="0.42"/><circle cx="532" cy="137" r="1.2" fill="#fff" opacity="0.37"/><circle cx="394" cy="114" r="0.9" fill="#fff" opacity="0.78"/><circle cx="376" cy="4" r="1.6" fill="#fff" opacity="0.39"/>
+      <circle cx="622" cy="86" r="120" fill="url(#bhalo)"/>
+      <circle cx="622" cy="86" r="48" fill="#f3edff" mask="url(#bcres)"/>
+      <use href="#bf" x="545" y="92" width="100" height="78" transform="rotate(-12 595 131)"/>
+      <path fill="#1d1245" d="M0 210 V176 h40 v-22 h30 v14 h24 v-34 l18-14 18 14 v34 h40 v-16 h44 v30 h36 v-46 h28 v46 h50 v-20 h52 v26 h28 v-38 l26-22 26 22 v38 h44 v-18 h40 v28 h56 v-44 h40 v44 h40 v-28 h50 v40 h30 V210Z"/>
+      <g fill="#ffd59a"><rect class="win" style="animation-delay:-1.3s" x="218" y="187" width="6" height="10" rx="1" opacity="0.92"/><rect x="107" y="200" width="6" height="8" rx="1" opacity="0.93"/><rect x="483" y="184" width="6" height="10" rx="1" opacity="0.71"/><rect x="446" y="198" width="7" height="10" rx="1" opacity="0.63"/><rect class="win" style="animation-delay:-2.6s" x="659" y="183" width="6" height="8" rx="1" opacity="0.71"/><rect x="378" y="193" width="7" height="8" rx="1" opacity="0.79"/><rect x="107" y="198" width="6" height="10" rx="1" opacity="0.91"/><rect x="731" y="202" width="7" height="8" rx="1" opacity="0.75"/><rect class="win" style="animation-delay:-6.9s" x="274" y="190" width="6" height="8" rx="1" opacity="0.88"/><rect x="425" y="186" width="7" height="10" rx="1" opacity="0.86"/><rect x="195" y="194" width="6" height="8" rx="1" opacity="0.58"/><rect x="359" y="191" width="7" height="8" rx="1" opacity="0.55"/><rect class="win" style="animation-delay:-2.5s" x="664" y="201" width="6" height="8" rx="1" opacity="0.66"/><rect x="692" y="191" width="7" height="8" rx="1" opacity="0.81"/><rect x="593" y="187" width="8" height="8" rx="1" opacity="0.71"/><rect x="519" y="202" width="6" height="8" rx="1" opacity="0.85"/><rect class="win" style="animation-delay:-6.9s" x="33" y="185" width="8" height="8" rx="1" opacity="0.85"/><rect x="272" y="196" width="7" height="8" rx="1" opacity="0.85"/><rect x="673" y="194" width="6" height="8" rx="1" opacity="0.65"/><rect x="292" y="192" width="8" height="10" rx="1" opacity="0.94"/><rect class="win" style="animation-delay:-4.0s" x="112" y="202" width="7" height="8" rx="1" opacity="0.77"/><rect x="694" y="183" width="7" height="8" rx="1" opacity="0.70"/></g>
+    </svg>
+    <div class="btitle"><b>Midnight <span class="script">Club</span></b><span class="bsub">⌜ ᴀᴘᴘʟɪᴄᴀᴛɪᴏɴꜱ ⌟ ✧ ˚₊‧</span></div>
+    <svg class="fly " viewBox="-24 -20 48 40" aria-hidden="true">
+  <g class="wl"><path d="M-1 -2C-6-14-18-19-21-13C-23-8-16-2-2 1Z" fill="#ffe4f6" stroke="#2a1858" stroke-width="1.2"/><path d="M-1 2C-10 3-16 9-14 14C-12 17-6 15-2 6Z" fill="#c9b5ff" stroke="#2a1858" stroke-width="1.2"/></g>
+  <g class="wr"><path d="M1 -2C6-14 18-19 21-13C23-8 16-2 2 1Z" fill="#ffe4f6" stroke="#2a1858" stroke-width="1.2"/><path d="M1 2C10 3 16 9 14 14C12 17 6 15 2 6Z" fill="#c9b5ff" stroke="#2a1858" stroke-width="1.2"/></g>
+  <ellipse cx="0" cy="1" rx="1.6" ry="8" fill="#2a1858"/><path d="M-1-6q-3-6-6-8M1-6q3-6 6-8" stroke="#efe9ff" stroke-width=".9" fill="none"/></svg>
+    <svg class="tw" style="position:absolute;left:48%;top:18%;width:14px;height:14px;color:#f5ebff;animation-delay:0s;pointer-events:none" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#spark"/></svg><svg class="tw" style="position:absolute;left:66%;top:60%;width:10px;height:10px;color:#f5ebff;animation-delay:1.2s;pointer-events:none" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#spark"/></svg><svg class="tw" style="position:absolute;left:92%;top:20%;width:12px;height:12px;color:#f5ebff;animation-delay:0.5s;pointer-events:none" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#spark"/></svg><svg class="tw" style="position:absolute;left:38%;top:64%;width:9px;height:9px;color:#f5ebff;animation-delay:2s;pointer-events:none" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#spark"/></svg>
+  </div>
+  <div id="body"></div>
+  <p class="legal">✦ Luna will never ask for your password. Never share it with anyone, even staff.</p>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="brand" href="index.html"><svg><use href="#bf"/></svg><span><b>Midnight</b><span class="script">Club</span></span></a><p>applications ・ stay up with us ✧ © 2026</p></div>
+  <div class="row"><a class="btn" href="apply.html#staff">✦ Apply</a><a class="btn main" href="https://discord.gg/jWFpG662Sd">Join the server</a></div>
+</div></footer>
+
+<script>
+{
+const FORMS = {"staff": {"name": "Staff Team", "sub": "Moderator application", "desc": "Thanks for wanting to help keep Midnight Club safe. Answer honestly and in your own words; there are no perfect answers, we just want to see how you think.", "sections": [{"t": "About you", "d": "The basics, so we know who's applying.", "qs": [{"id": "user", "q": "What is your Discord username?", "type": "discord"}, {"id": "age", "q": "How old are you?", "type": "number", "min": 10, "max": 99}, {"id": "tz", "q": "What time zone are you currently in?", "type": "select", "opts": ["GMT−8 (US West)", "GMT−5 (US East)", "GMT+0 (UK)", "GMT+1 (Europe)", "GMT+2 (Eastern Europe)", "GMT+3 (Saudi / Gulf)", "GMT+4 (UAE)", "GMT+5 (Pakistan)", "GMT+5:30 (India)", "GMT+8 (Asia)", "Other"]}, {"id": "level", "q": "What is your current server level?", "type": "number", "min": 0, "max": 999}]}, {"t": "Who you are", "d": "Tell us about yourself and your experience.", "qs": [{"id": "personality", "q": "How would you describe your personality?", "help": "Tell us a little about yourself, including your strengths, weaknesses and how you would interact with others.", "type": "long"}, {"id": "why", "q": "Why would you like to become a moderator in Midnight Club?", "type": "long"}, {"id": "exp", "q": "Do you have any previous moderation experience in other Discord servers?", "help": "If yes, please mention your roles and how many members the servers had.", "type": "long"}]}, {"t": "Scenarios", "d": "Walk us through what you'd actually do.", "qs": [{"id": "argue", "q": "How would you handle a situation where two or more members are involved in a heated argument?", "help": "Explain how you would handle the situation, prevent it from getting worse and make sure everyone got treated fairly.", "type": "long"}, {"id": "mistake", "q": "Imagine you accidentally punish a member who later turns out to be innocent. How would you handle your mistake?", "help": "And what steps would you take to fix the situation?", "type": "long"}, {"id": "unsure", "q": "What would you do if you saw a situation where you weren't sure whether a member had broken the server rules?", "help": "How would you handle this situation before making a moderation decision?", "type": "long"}]}, {"t": "Availability", "d": "Almost done ✧", "qs": [{"id": "hours", "q": "Approximately how many hours per week can you dedicate to Midnight Club?", "type": "number", "min": 1, "max": 168}, {"id": "team", "q": "Are you comfortable working with the existing staff team?", "type": "choice", "opts": ["Yes", "No", "Not sure"]}, {"id": "extra", "q": "Is there anything else you'd like us to know?", "type": "long", "optional": true}]}]}, "community": {"name": "Community Team", "sub": "Events, giveaways and QOTD", "desc": "The community team keeps the night fun: events, games, giveaways and questions of the day. Show us your ideas and how you'd bring people together.", "sections": [{"t": "About you", "d": "The basics, so we know who's applying.", "qs": [{"id": "user", "q": "What is your discord username?", "type": "discord"}, {"id": "age", "q": "How old are you?", "type": "number", "min": 10, "max": 99}, {"id": "tz", "q": "What time zone are you in currently?", "type": "select", "opts": ["GMT−8 (US West)", "GMT−5 (US East)", "GMT+0 (UK)", "GMT+1 (Europe)", "GMT+2 (Eastern Europe)", "GMT+3 (Saudi / Gulf)", "GMT+4 (UAE)", "GMT+5 (Pakistan)", "GMT+5:30 (India)", "GMT+8 (Asia)", "Other"]}, {"id": "level", "q": "What is your current level?", "type": "number", "min": 0, "max": 999}, {"id": "role", "q": "Which role are you applying for?", "type": "choice", "opts": ["Server Representative", "Events Manager", "Event Host", "Giveaway Host", "QOTD Host"]}]}, {"t": "The role", "d": "Tell us why this team and this role.", "qs": [{"id": "whyrole", "q": "Why would you like to become the role you had selected?", "type": "long"}, {"id": "whyteam", "q": "Why would you like to join the community team?", "type": "long"}, {"id": "exp", "q": "Do you have any experience in the role you had selected?", "type": "long"}]}, {"t": "You and the members", "d": "How you'd bring people together.", "qs": [{"id": "engage", "q": "Are you comfortable engaging with members?", "type": "choice", "opts": ["Yes", "No", "Not sure"]}, {"id": "encourage", "q": "How would you encourage members to participate in events?", "type": "long"}, {"id": "argue", "q": "An argument happens due to the event / giveaway / QOTD. How would you handle it?", "type": "long"}]}, {"t": "Availability", "d": "Almost done ✧", "qs": [{"id": "time", "q": "How much time can you dedicate to the server?", "type": "short", "ph": "e.g. 10 hours a week"}, {"id": "team", "q": "Are you comfortable working alongside other community team members?", "type": "choice", "opts": ["Yes", "No", "Not sure"]}, {"id": "extra", "q": "Anything else you would like to tell us?", "type": "long", "optional": true}]}], "roleKeys": {"Server Representative": "rep", "Events Manager": "events", "Event Host": "host", "Giveaway Host": "giveaway", "QOTD Host": "qotd"}}};
+const MAX = 1000;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const body = document.getElementById("body");
+let S = { user: null, ans: { staff: {}, community: {} }, sent: { staff: null, community: null } };
+let MODE = "preview", notice = "", busy = false;   // MODE becomes "live" when the site's server answers
+let team = location.hash === "#community" ? "community" : "staff";
+let bad = new Set();
+const save = () => { try { localStorage.setItem("mc-form", JSON.stringify(S)); } catch (e) {} };
+const allQs = () => FORMS[team].sections.flatMap((s) => s.qs);
+const val = (q) => q.type === "discord" ? (S.user?.name || "") : (S.ans[team][q.id] ?? "");
+
+function qHTML(q) {
+  const v = val(q), id = `q-${q.id}`;
+  let input = "";
+  if (q.type === "discord") input = S.user ? `<input id="${id}" value="${esc(v)}" readonly>` : `<p class="help" style="margin:0">Log in with Discord at the top and this fills in by itself.</p>`;
+  if (q.type === "number") input = `<input id="${id}" class="short" type="number" inputmode="numeric" min="${q.min}" max="${q.max}" placeholder="Your answer" value="${esc(v)}">`;
+  if (q.type === "short") input = `<input id="${id}" maxlength="100" placeholder="${esc(q.ph || "Your answer")}" value="${esc(v)}" style="max-width:340px">`;
+  if (q.type === "select") input = `<select id="${id}"><option value="">Choose</option>${q.opts.map((o) => `<option${o === v ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+  if (q.type === "long") input = `<textarea id="${id}" rows="1" maxlength="${MAX}" placeholder="Your answer">${esc(v)}</textarea><div class="cnt"><span data-c="${q.id}">${v.length} / ${MAX}</span></div>`;
+  if (q.type === "choice") input = `<div class="opts" role="radiogroup">${q.opts.map((o) => `<label class="opt"><input type="radio" name="${id}" value="${esc(o)}"${o === v ? " checked" : ""}>${esc(o)}</label>`).join("")}</div>`;
+  return `<div class="paper q${bad.has(q.id) ? " bad" : ""}" data-q="${q.id}"><label class="lab" for="${id}">${esc(q.q)}${q.optional ? "" : ' <span class="req">*</span>'}</label>${q.help ? `<p class="help">${esc(q.help)}</p>` : ""}${input}${bad.has(q.id) ? `<div class="err">⚠ ${q.type === "discord" ? "Log in with Discord first." : "This question is required."}</div>` : ""}</div>`;
+}
+
+const discordIcon = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M19.6 5.2A17 17 0 0 0 15.4 4l-.5 1a15.6 15.6 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.8ZM8.5 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg>';
+
+function render() {
+  const f = FORMS[team];
+  document.title = `${f.name} application · Midnight Club`;
+  const title = `<section class="paper title"><h1>${f.name} <span class="script">application</span></h1><p class="desc">${esc(f.desc)}</p>
+    <nav class="tabs" aria-label="Which application">${Object.entries(FORMS).map(([k, x]) => `<a href="#${k}"${k === team ? ' aria-current="page"' : ""}>✦ ${x.name}</a>`).join("")}</nav>
+    ${f.sample ? '<div><span class="sample">Sample questions for now: the real community questions go here.</span></div>' : ""}
+    <div class="acct">${S.user ? `<span class="av">${esc(S.user.name[0].toUpperCase())}</span><span>Logged in as <b>${esc(S.user.name)}</b></span><button class="link" id="logout">Switch account</button>`
+      : `<button class="btn dbtn" id="login">${discordIcon}Log in with Discord</button><span>so we know it's really you, and Luna can DM you the answer</span>`}
+      <span style="margin-left:auto"><span class="req">*</span> Indicates required question</span></div>
+    ${S.user || MODE === "live" ? "" : '<p class="help" style="margin:10px 0 0;font-size:13px;color:#7a6fa0">Preview: this button pretends to log you in. On the live site it opens Discord.</p>'}
+    ${notice ? `<div class="err" role="alert" style="margin-top:14px;padding:12px 14px;border-radius:12px;background:#ffe4ec">⚠ ${notice}</div>` : ""}</section>`;
+  if (S.sent[team]) { body.innerHTML = title + doneHTML(); return; }
+  let n = 0;
+  const secs = f.sections.map((s, i) => `<section class="paper sec"><div class="top"><span>Section ${i + 1} of ${f.sections.length}</span><span>${esc(f.sub)}</span></div><div class="in"><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p></div></section>${s.qs.map(qHTML).join("")}`).join("");
+  body.innerHTML = title + `<div class="prog" aria-live="polite"><span>✧</span><div class="bar"><div class="fill" id="fill"></div><span class="knob" id="moonp"></span></div><b id="pct"></b></div>` + secs +
+    `<div class="foot"><button class="btn main" id="send">✦ Submit to Luna</button><button class="link" id="clear" style="color:var(--lav)">Clear form</button></div>`;
+  body.querySelectorAll("textarea").forEach(grow);
+  progress();
+}
+function doneHTML() {
+  return `<section class="paper done"><svg viewBox="0 0 320 200"><defs><radialGradient id="dh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c9b5ff" stop-opacity=".7"/><stop offset="1" stop-color="#c9b5ff" stop-opacity="0"/></radialGradient></defs><circle cx="160" cy="96" r="92" fill="url(#dh)"/><circle cx="160" cy="96" r="46" fill="#2a1858"/><circle cx="182" cy="80" r="40" fill="#f7f3ff"/><use href="#bf" x="104" y="88" width="120" height="94"/><g fill="#a78bfa"><use href="#spark" x="40" y="40" width="16" height="16"/><use href="#spark" x="262" y="58" width="12" height="12"/><use href="#spark" x="250" y="150" width="18" height="18"/></g></svg>
+    <h2>Your application is <span class="script">in the stars</span></h2><div class="ref">ref · ${esc(S.sent[team])}</div>
+    <p>Luna has passed it to the team. You'll get a DM from Luna when there's an answer, usually within 72 hours. Keep your DMs open, and don't ping staff about it.</p>
+    <div class="row" style="justify-content:center"><a class="btn main" href="index.html">Back home</a><button class="btn" id="again" style="color:#1d1440;border-color:#cfc4ee">Start over</button></div></section>`;
+}
+function grow(t) { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; }
+function progress() {
+  const qs = allQs(), done = qs.filter((q) => String(val(q)).trim()).length, p = Math.round(done / qs.length * 100);
+  const fill = document.getElementById("fill"); if (!fill) return;
+  fill.style.width = p + "%"; document.getElementById("moonp").style.left = p + "%";
+  document.getElementById("pct").textContent = `${done} of ${qs.length} answered`;
+}
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let i = 0; i < 46; i++) {
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const big = Math.random() < .25;
+    s.setAttribute("class", "conf"); s.setAttribute("viewBox", big ? "-190 -130 320 250" : "-10 -10 20 20");
+    s.innerHTML = big ? '<use href="#bf"/>' : '<use href="#spark"/>';
+    Object.assign(s.style, { left: Math.random() * 100 + "vw", width: (big ? 34 : 10 + Math.random() * 12) + "px", height: (big ? 28 : 10 + Math.random() * 12) + "px",
+      color: ["#f0abfc", "#c9b5ff", "#ffd59a", "#ffffff"][i % 4], animationDuration: 2.6 + Math.random() * 2.4 + "s", animationDelay: Math.random() * .8 + "s" });
+    document.body.appendChild(s); setTimeout(() => s.remove(), 6000);
+  }
+}
+
+body.addEventListener("input", (e) => {
+  const card = e.target.closest("[data-q]"); if (!card) return;
+  const id = card.dataset.q;
+  S.ans[team][id] = e.target.value;
+  if (e.target.tagName === "TEXTAREA") { grow(e.target); const c = body.querySelector(`[data-c="${id}"]`); if (c) c.textContent = `${e.target.value.length} / ${MAX}`; }
+  if (bad.has(id) && e.target.value.trim()) { bad.delete(id); card.classList.remove("bad"); card.querySelector(".err")?.remove(); }
+  progress(); save();
+});
+body.addEventListener("change", (e) => {
+  const card = e.target.closest("[data-q]"); if (!card || !(e.target.tagName === "SELECT" || e.target.type === "radio")) return;
+  S.ans[team][card.dataset.q] = e.target.value; bad.delete(card.dataset.q); card.classList.remove("bad"); card.querySelector(".err")?.remove(); progress(); save();
+});
+body.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "login") { if (MODE === "live") { location.href = "/api/login?team=" + team; return; } S.user = { name: "toxin_044" }; bad.delete("user"); save(); render(); }
+  if (b.id === "logout") { if (MODE === "live") { location.href = "/api/logout?team=" + team; return; } S.user = null; save(); render(); }
+  if (b.id === "clear") { S.ans[team] = {}; bad.clear(); save(); render(); }
+  if (b.id === "again") { S.sent[team] = null; S.ans[team] = {}; save(); render(); scrollTo(0, 0); }
+  if (b.id === "send") {
+    bad = new Set(allQs().filter((q) => !q.optional && !String(val(q)).trim()).map((q) => q.id));
+    if (bad.size) { render(); const first = body.querySelector(".q.bad"); first?.scrollIntoView({ block: "center" }); first?.querySelector("input,textarea,select")?.focus({ preventScroll: true }); return; }
+    if (MODE !== "live") { S.sent[team] = "MC-" + Math.random().toString(36).slice(2, 7).toUpperCase(); save(); render(); scrollTo(0, 0); confetti(); return; }
+    if (busy) return; busy = true; b.disabled = true; b.textContent = "Sending to Luna…";
+    fetch("/api/apply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ team, answers: S.ans[team] }) })
+      .then((r) => r.json().then((j) => ({ ok: r.ok, status: r.status, j })))
+      .then(({ ok, status, j }) => {
+        busy = false;
+        if (ok && j.ref) { notice = ""; S.sent[team] = j.ref; save(); render(); scrollTo(0, 0); confetti(); return; }
+        if (status === 401) { S.user = null; notice = "Your login expired. Log in with Discord again; your answers are saved."; }
+        else if (j.error === "not_member") notice = `You need to be in the Midnight Club server to apply. <a href="https://discord.gg/jWFpG662Sd">Join here</a>, then submit again.`;
+        else if (j.fields?.length) { bad = new Set(j.fields); notice = "A few answers need fixing (marked in red)."; }
+        else notice = esc(j.message || "Something went wrong. Try again in a minute; your answers are saved.");
+        render(); scrollTo(0, 0);
+      })
+      .catch(() => { busy = false; notice = "Couldn't reach the server. Check your connection and try again; your answers are saved."; render(); scrollTo(0, 0); });
+  }
+});
+addEventListener("hashchange", () => { team = location.hash === "#community" ? "community" : "staff"; bad.clear(); render(); scrollTo(0, 0); });
+
+const start = (data) => { try { const saved = data && data.ans ? data : JSON.parse(localStorage.getItem("mc-form") || "null"); if (saved?.ans) S = { ...S, ...saved, ans: { staff: {}, community: {}, ...saved.ans }, sent: { staff: null, community: null, ...saved.sent } }; } catch (e) {} render(); };
+window.claude?.hot?.snapshot?.(() => S);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);
+// on the real site, ask the server who's logged in (in the preview this request just fails and the preview stays)
+fetch("/api/me", { credentials: "same-origin" }).then(async (r) => {
+  if (r.status === 200) { const u = await r.json(); MODE = "live"; S.user = { name: u.username, id: u.id }; bad.delete("user"); render(); }
+  else if (r.status === 401) { MODE = "live"; S.user = null; render(); }
+}).catch(() => {});
+if (/[?&]login=failed/.test(location.search)) notice = "Discord login didn't finish. Try again.";
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+for (const cv of document.querySelectorAll("canvas[data-sky]")) {
+  const cx = cv.getContext("2d"), flies = +(cv.dataset.flies || 0);
+  let W = 0, H = 0, dots = [], bugs = [], shoot = null, seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); seed = 7;
+    dots = Array.from({ length: Math.round(W * H / 5200) }, () => ({ x: rnd() * W, y: rnd() * H * .75, r: rnd() * 1.3 + .3, p: rnd() * 6.3, s: rnd() * .02 + .006 }));
+    bugs = Array.from({ length: flies }, () => ({ x: rnd() * W, y: H * (.72 + rnd() * .26), p: rnd() * 6.3, v: .15 + rnd() * .35 })); };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  const frame = (t) => {
+    cx.clearRect(0, 0, W, H);
+    cx.fillStyle = "#fff";
+    for (const d of dots) { cx.globalAlpha = .3 + .7 * Math.abs(Math.sin(d.p + (still ? 0 : t * d.s * .06))); cx.beginPath(); cx.arc(d.x, d.y, d.r, 0, 6.283); cx.fill(); }
+    for (const b of bugs) {
+      if (!still) { b.y -= b.v; b.x += Math.sin(t / 900 + b.p) * .5; if (b.y < H * .45) { b.y = H * (.85 + Math.random() * .12); b.x = Math.random() * W; } }
+      const a = .45 + .55 * Math.abs(Math.sin(t / 600 + b.p));
+      const g = cx.createRadialGradient(b.x, b.y, 0, b.x, b.y, 7); g.addColorStop(0, `rgba(255,224,160,${a})`); g.addColorStop(1, "rgba(255,224,160,0)");
+      cx.globalAlpha = 1; cx.fillStyle = g; cx.beginPath(); cx.arc(b.x, b.y, 7, 0, 6.283); cx.fill(); cx.fillStyle = "#fff";
+    }
+    if (!still) {
+      if (!shoot && Math.random() < .005) shoot = { x: Math.random() * W * .7, y: Math.random() * H * .3, l: 0 };
+      if (shoot) { shoot.l += 9; const g = cx.createLinearGradient(shoot.x, shoot.y, shoot.x + shoot.l, shoot.y + shoot.l * .38); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(255,255,255,.95)"); cx.globalAlpha = Math.max(0, 1 - shoot.l / 420); cx.strokeStyle = g; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(shoot.x, shoot.y); cx.lineTo(shoot.x + shoot.l, shoot.y + shoot.l * .38); cx.stroke(); if (shoot.l > 420) shoot = null; }
+      requestAnimationFrame(frame);
+    }
+    cx.globalAlpha = 1;
+  };
+  requestAnimationFrame(frame);
+}
+// sparkle trail behind the mouse
+if (!still && matchMedia("(pointer:fine)").matches) {
+  let last = 0;
+  addEventListener("pointermove", (e) => {
+    if (e.timeStamp - last < 45) return; last = e.timeStamp;
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("class", "trail"); s.setAttribute("viewBox", "-10 -10 20 20");
+    s.innerHTML = '<use href="#spark"/>'; s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px";
+    if (Math.random() < .5) s.style.color = "#f0abfc";
+    document.body.appendChild(s); setTimeout(() => s.remove(), 900);
+  }, { passive: true });
+}
+}
+</script>
+</body>
+</html>
