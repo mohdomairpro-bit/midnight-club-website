@@ -69,4 +69,29 @@ async function isMember(userId) {
   return r.status === 200;
 }
 
-module.exports = { crypto, API, TEAMS, env, sign, unsign, readCookies, cookie, session, redirect, json, bot, isMember };
+// How many applications this person has already sent, counted from the bot's own posts
+// in the applications channel(s). Looks back through the last 1,000 messages of each channel.
+async function triesUsed(userId) {
+  const staffCh = env("STAFF_CHANNEL_ID"), commCh = process.env.COMMUNITY_CHANNEL_ID || staffCh;
+  const used = { staff: 0, community: 0 };
+  for (const ch of [...new Set([staffCh, commCh])]) {
+    let before = "";
+    for (let page = 0; page < 10; page++) {
+      const r = await bot(`/channels/${ch}/messages?limit=100${before ? `&before=${before}` : ""}`);
+      if (!r.ok) throw new Error(`can't read channel ${ch} (${r.status}): give the bot View Channel + Read Message History there`);
+      const list = await r.json();
+      for (const m of list) {
+        if (m.author?.id !== env("DISCORD_CLIENT_ID")) continue;
+        const e = m.embeds?.[0];
+        if (!e?.description?.includes(`\`${userId}\``)) continue;
+        if (/Staff Team application/.test(e.title || "")) used.staff++;
+        else if (/Community Team application/.test(e.title || "")) used.community++;
+      }
+      if (list.length < 100) break;
+      before = list[list.length - 1].id;
+    }
+  }
+  return used;
+}
+
+module.exports = { crypto, API, TEAMS, env, sign, unsign, readCookies, cookie, session, redirect, json, bot, isMember, triesUsed };

@@ -123,7 +123,8 @@
      }
     ]
    }
-  ]
+  ],
+  "tries": 2
  },
  "community": {
   "name": "Community Team",
@@ -267,6 +268,7 @@
    "Event Host": "host",
    "Giveaway Host": "giveaway",
    "QOTD Host": "qotd"
-  }
+  },
+  "tries": 3
  }
 }

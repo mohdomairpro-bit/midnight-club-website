@@ -1,6 +1,6 @@
 // Takes a finished application and has Kai post it in the applications channel
 // with Accept / Deny buttons. The full answers are attached as a text file.
-const { crypto, TEAMS, env, session, json, bot, isMember } = require("./_lib");
+const { crypto, TEAMS, env, session, json, bot, isMember, triesUsed } = require("./_lib");
 const FORMS = require("./_forms.json");
 
 const recent = new Map(); // `${userId}:${team}` -> time, stops double-clicks sending twice
@@ -42,6 +42,8 @@ module.exports = async (req, res) => {
 
   try {
     if (!(await isMember(user.id))) return json(res, 403, { error: "not_member" });
+    const used = await triesUsed(user.id);
+    if (used[team] >= form.tries) return json(res, 403, { error: "no_tries", message: `You've used all ${form.tries} tries for this application.` });
 
     const ref = "MC-" + crypto.randomBytes(4).toString("hex").slice(0, 5).toUpperCase();
     const roleKey = team === "staff" ? "staff" : (form.roleKeys[answers.role] || "community");
